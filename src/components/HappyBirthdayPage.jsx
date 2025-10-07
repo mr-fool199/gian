@@ -27,15 +27,17 @@ export default function BirthdayPage() {
       setTimeout(() => setShowFireworks(true), 4000),
     ];
 
-    // Generate balloons
-    const newBalloons = Array.from({ length: 25 }, (_, i) => ({
+    // Generate balloons - fewer for mobile
+    const balloonCount = window.innerWidth < 640 ? 15 : 25;
+    const newBalloons = Array.from({ length: balloonCount }, (_, i) => ({
       id: i,
       left: Math.random() * 100,
       delay: Math.random() * 5,
-      duration: 8 + Math.random() * 4,
+      duration:
+        window.innerWidth < 640 ? 6 + Math.random() * 3 : 8 + Math.random() * 4,
       size:
         window.innerWidth < 640
-          ? 20 + Math.random() * 20
+          ? 15 + Math.random() * 15
           : 40 + Math.random() * 40,
       color: ["#FF1493", "#FF69B4", "#FFD700", "#00CED1", "#9370DB", "#FF6347"][
         Math.floor(Math.random() * 6)
@@ -43,8 +45,9 @@ export default function BirthdayPage() {
     }));
     setBalloons(newBalloons);
 
-    // Generate confetti
-    const newConfetti = Array.from({ length: 100 }, (_, i) => ({
+    // Generate confetti - fewer for mobile
+    const confettiCount = window.innerWidth < 640 ? 50 : 100;
+    const newConfetti = Array.from({ length: confettiCount }, (_, i) => ({
       id: i,
       left: Math.random() * 100,
       delay: Math.random() * 3,
@@ -148,17 +151,19 @@ export default function BirthdayPage() {
       {/* Fireworks */}
       {showFireworks && (
         <>
-          {[...Array(8)].map((_, i) => (
+          {[...Array(window.innerWidth < 640 ? 5 : 8)].map((_, i) => (
             <div
               key={i}
               className="absolute"
               style={{
-                left: `${20 + i * 10}%`,
+                left: `${20 + i * (window.innerWidth < 640 ? 15 : 10)}%`,
                 top: `${20 + (i % 3) * 20}%`,
-                animation: `firework 2s ease-out ${i * 0.3}s infinite`,
+                animation: `firework ${
+                  window.innerWidth < 640 ? 2.5 : 2
+                }s ease-out ${i * 0.3}s infinite`,
               }}
             >
-              {[...Array(16)].map((_, j) => (
+              {[...Array(window.innerWidth < 640 ? 12 : 16)].map((_, j) => (
                 <div
                   key={j}
                   className="absolute w-1 h-12 bg-gradient-to-t from-yellow-300 via-pink-400 to-purple-500 rounded-full"
@@ -203,14 +208,14 @@ export default function BirthdayPage() {
             }}
           />
           <Gift
-            className="w-14 h-14 text-purple-300 animate-bounce drop-shadow-2xl"
+            className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 text-purple-300 animate-bounce drop-shadow-2xl"
             style={{
               animationDelay: "0.3s",
               filter: "drop-shadow(0 0 20px #9370DB)",
             }}
           />
           <Star
-            className="w-14 h-14 text-yellow-300 animate-bounce drop-shadow-2xl"
+            className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 text-yellow-300 animate-bounce drop-shadow-2xl"
             style={{
               animationDelay: "0.4s",
               filter: "drop-shadow(0 0 20px #FFD700)",
@@ -220,7 +225,7 @@ export default function BirthdayPage() {
 
         {/* Main card - Stage 2 */}
         <div
-          className={`relative bg-gradient-to-br from-pink-500/20 via-purple-500/20 to-cyan-500/20 backdrop-blur-2xl rounded-3xl p-8 md:p-16 shadow-2xl border-4 border-white/30 max-w-5xl mx-auto transition-all duration-1000 transform ${
+          className={`relative bg-gradient-to-br from-pink-500/20 via-purple-500/20 to-cyan-500/20 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 md:p-12 lg:p-16 shadow-2xl border-4 border-white/30 max-w-5xl mx-auto transition-all duration-1000 transform ${
             stage >= 2
               ? "scale-100 opacity-100 rotate-0"
               : "scale-50 opacity-0 rotate-12"
@@ -260,7 +265,7 @@ export default function BirthdayPage() {
             {/* Main heading */}
             <div className="text-center space-y-6">
               <h1
-                className={`text-7xl md:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-300 to-purple-300 drop-shadow-2xl transition-all duration-1000 transform ${
+                className={`text-4xl sm:text-6xl md:text-7xl lg:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-300 to-purple-300 drop-shadow-2xl transition-all duration-1000 transform ${
                   stage >= 3
                     ? "translate-x-0 opacity-100"
                     : "-translate-x-full opacity-0"
@@ -274,7 +279,7 @@ export default function BirthdayPage() {
                 HAPPY
               </h1>
               <h1
-                className={`text-7xl md:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-cyan-300 to-pink-300 drop-shadow-2xl transition-all duration-1000 transform ${
+                className={`text-4xl sm:text-6xl md:text-7xl lg:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-cyan-300 to-pink-300 drop-shadow-2xl transition-all duration-1000 transform ${
                   stage >= 3
                     ? "translate-x-0 opacity-100"
                     : "translate-x-full opacity-0"
@@ -291,20 +296,20 @@ export default function BirthdayPage() {
 
             {/* Urdu message - Stage 4 */}
             <div
-              className={`mt-10 p-8 bg-gradient-to-r from-yellow-500/30 via-pink-500/30 to-purple-500/30 rounded-3xl backdrop-blur-xl border-3 border-white/40 shadow-2xl transition-all duration-1000 transform ${
+              className={`mt-6 sm:mt-8 md:mt-10 p-4 sm:p-6 md:p-8 bg-gradient-to-r from-yellow-500/30 via-pink-500/30 to-purple-500/30 rounded-3xl backdrop-blur-xl border-3 border-white/40 shadow-2xl transition-all duration-1000 transform ${
                 stage >= 4 ? "scale-100 opacity-100" : "scale-75 opacity-0"
               }`}
             >
               <p
-                className="text-3xl md:text-5xl text-yellow-200 font-black text-center mb-4 drop-shadow-2xl animate-pulse"
+                className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-yellow-200 font-black text-center mb-4 drop-shadow-2xl animate-pulse"
                 style={{ textShadow: "0 0 20px rgba(255,215,0,0.8)" }}
               >
                 🎊 Let's Celebrate! 🎊
               </p>
-              <p className="text-2xl md:text-4xl text-white font-bold text-center mb-3 leading-relaxed drop-shadow-lg">
+              <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white font-bold text-center mb-3 leading-relaxed drop-shadow-lg">
                 Happy Birthday Hafsa! ✨
               </p>
-              <p className="text-xl md:text-3xl text-pink-200 font-bold text-center leading-relaxed">
+              <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-pink-200 font-bold text-center leading-relaxed">
                 May your day be filled with joy and laughter! 🎉
               </p>
             </div>
