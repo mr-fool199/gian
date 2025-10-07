@@ -33,7 +33,10 @@ export default function BirthdayPage() {
       left: Math.random() * 100,
       delay: Math.random() * 5,
       duration: 8 + Math.random() * 4,
-      size: 40 + Math.random() * 40,
+      size:
+        window.innerWidth < 640
+          ? 20 + Math.random() * 20
+          : 40 + Math.random() * 40,
       color: ["#FF1493", "#FF69B4", "#FFD700", "#00CED1", "#9370DB", "#FF6347"][
         Math.floor(Math.random() * 6)
       ],
@@ -83,13 +86,13 @@ export default function BirthdayPage() {
       </div>
 
       {/* Glowing orbs */}
-      <div className="absolute top-10 left-10 w-64 h-64 bg-pink-500 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+      <div className="absolute top-10 left-5 sm:left-10 w-32 sm:w-48 md:w-64 h-32 sm:h-48 md:h-64 bg-pink-500 rounded-full blur-3xl opacity-20 animate-pulse"></div>
       <div
-        className="absolute bottom-20 right-10 w-80 h-80 bg-purple-500 rounded-full blur-3xl opacity-20 animate-pulse"
+        className="absolute bottom-10 sm:bottom-20 right-5 sm:right-10 w-40 sm:w-64 md:w-80 h-40 sm:h-64 md:h-80 bg-purple-500 rounded-full blur-3xl opacity-20 animate-pulse"
         style={{ animationDelay: "1s" }}
       ></div>
       <div
-        className="absolute top-1/2 left-1/3 w-72 h-72 bg-cyan-500 rounded-full blur-3xl opacity-20 animate-pulse"
+        className="absolute top-1/2 left-1/4 sm:left-1/3 w-36 sm:w-56 md:w-72 h-36 sm:h-56 md:h-72 bg-cyan-500 rounded-full blur-3xl opacity-20 animate-pulse"
         style={{ animationDelay: "2s" }}
       ></div>
 
@@ -172,28 +175,28 @@ export default function BirthdayPage() {
       )}
 
       {/* Main content */}
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 py-8">
+      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12">
         {/* Top icons - Stage 1 */}
         <div
-          className={`flex justify-center gap-6 mb-8 transition-all duration-1000 transform ${
+          className={`flex justify-center gap-4 sm:gap-6 mb-6 sm:mb-8 transition-all duration-1000 transform ${
             stage >= 1
               ? "translate-y-0 opacity-100 scale-100"
               : "-translate-y-20 opacity-0 scale-50"
           }`}
         >
           <Crown
-            className="w-14 h-14 text-yellow-300 animate-bounce drop-shadow-2xl"
+            className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 text-yellow-300 animate-bounce drop-shadow-2xl"
             style={{ filter: "drop-shadow(0 0 20px #FFD700)" }}
           />
           <PartyPopper
-            className="w-14 h-14 text-pink-300 animate-bounce drop-shadow-2xl"
+            className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 text-pink-300 animate-bounce drop-shadow-2xl"
             style={{
               animationDelay: "0.1s",
               filter: "drop-shadow(0 0 20px #FF69B4)",
             }}
           />
           <Zap
-            className="w-14 h-14 text-cyan-300 animate-bounce drop-shadow-2xl"
+            className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 text-cyan-300 animate-bounce drop-shadow-2xl"
             style={{
               animationDelay: "0.2s",
               filter: "drop-shadow(0 0 20px #00CED1)",
